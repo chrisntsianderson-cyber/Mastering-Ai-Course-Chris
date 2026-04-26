@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mastering AI: From Fundamentals to Prompt Engineering</title>
+<style>
+:root{
+  --primary:#0057ff;--accent:#00b894;--bg:#f5f7fa;--text:#2d3436;--light:#fff;
+}
+body{font-family:"Inter",Arial,sans-serif;margin:0;padding:0;background:var(--bg);color:var(--text);}
+header{background:var(--primary);color:#fff;padding:20px 40px;}
+header h1{margin:0;font-size:1.6rem;}
+nav{background:#fff;padding:10px 20px;border-bottom:1px solid #ccc;display:flex;flex-wrap:wrap;gap:8px;}
+nav button{background:var(--accent);border:none;color:#fff;padding:8px 14px;border-radius:5px;cursor:pointer;transition:.25s;}
+nav button:hover{background:#01996c;}
+main{max-width:950px;margin:20px auto;background:var(--light);padding:30px;border-radius:10px;box-shadow:0 3px 8px rgba(0,0,0,0.08);}
+.hidden{display:none;}
+h2{color:var(--primary);}
+.quiz input[type="radio"]{margin:4px 8px;}
+.result{font-weight:bold;margin-top:8px;color:var(--accent);}
+.progress{margin-top:20px;height:10px;width:100%;background:#ddd;border-radius:5px;}
+.bar{height:10px;width:0;background:var(--primary);border-radius:5px;transition:width .5s;}
+footer{text-align:center;padding:18px;color:#666;font-size:.9rem;}
+.certificate{background:#fdfdea;padding:40px;text-align:center;border:2px dashed var(--accent);border-radius:8px;}
+</style>
+</head>
+<body>
+<header>
+  <h1>👓 Mastering AI: From Fundamentals to Prompt Engineering</h1>
+  <p>Gain a deep understanding of Artificial Intelligence & become a confident prompt engineer.</p>
+</header>
+
+<nav id="menu"></nav>
+
+<main id="content">
+  <section id="intro">
+    <h2>Welcome to Your AI Journey</h2>
+    <p>This interactive course walks you from the history and ethics of AI to advanced prompt engineering techniques used by tools like Claude, ChatGPT, and Gemini.</p>
+    <p>Complete quizzes to track progress. A score of 80 %+ unlocks your certificate!</p>
+    <div class="progress"><div class="bar" id="progressBar"></div></div>
+  </section>
+</main>
+
+<footer>© 2026 Mastering AI Course | Created for learning and exploration.</footer>
+
+<script>
+const modules=[
+  {
+    title:"Module 1 – AI History & Ethics",
+    text:`Explore AI’s origins from Turing to today, and understand fairness & responsibility.`,
+    q:{q:"Who coined the term “Artificial Intelligence”?",a:{b:"John McCarthy"},opts:["Alan Turing","John McCarthy","Marvin Minsky"]}
+  },
+  {
+    title:"Module 2 – AI Fundamentals",
+    text:`Learn how data, models and algorithms form the backbone of intelligence.`,
+    q:{q:"What is the core function of an AI model?",a:{b:"Find patterns in data for predictions"},opts:["Store data","Find patterns in data for predictions","Display charts"]}
+  },
+  {
+    title:"Module 3 – Generative AI & LLMs",
+    text:`Understand how models like Claude and GPT create new content.`,
+    q:{q:"Why is Generative AI called “generative”?",a:{b:"It creates new content from learned patterns"},opts:["It follows rules","It creates new content from learned patterns","It sorts data"]}
+  },
+  {
+    title:"Module 4 – Prompt Engineering Basics",
+    text:`Study the anatomy of prompts and learn clarity and context techniques.`,
+    q:{q:"A strong prompt is…",a:{b:"Clear and context‑rich"},opts:["Short","Vague","Clear and context‑rich"]}
+  },
+  {
+    title:"Module 5 – Intermediate Prompting",
+    text:`Delve into few‑shot and chain‑of‑thought methods for better results.`,
+    q:{q:"Few‑shot prompting means…",a:{b:"Showing examples within the prompt"},opts:["Using few words","Showing examples within the prompt","Limiting AI output"]}
+  },
+  {
+    title:"Module 6 – Advanced Prompt Engineering",
+    text:`Apply meta‑prompts and multi‑model chains to automate complex workflows.`,
+    q:{q:"Prompt chaining helps because it…",a:{b:"Connects AI steps into one workflow"},opts:["Repeats a prompt","Connects AI steps into one workflow","Simplifies grammar"]}
+  },
+  {
+    title:"Module 7 – AI Tools Ecosystem",
+    text:`Compare AI platforms for writing, coding, design & research.`,
+    q:{q:"Claude and ChatGPT belong to which category?",a:{b:"Large Language Models"},opts:["Image generators","Data visualizers","Large Language Models"]}
+  },
+  {
+    title:"Module 8 – Capstone & Certification",
+    text:`Design a workflow using any AI tool and demonstrate ethical prompting.`,
+    q:null
+  }
+];
+let score=0,total=modules.length-1;const progress=document.getElementById("progressBar");
+const menu=document.getElementById("menu");const content=document.getElementById("content");
+modules.forEach((m,i)=>{const b=document.createElement("button");b.textContent=m.title;b.onclick=()=>loadModule(i);menu.appendChild(b);});
+function loadModule(i){
+  const m=modules[i];
+  content.innerHTML=`<section><h2>${m.title}</h2><p>${m.text}</p>${
+    m.q?buildQuiz(i):i===7?certificateView():""
+  }</section>`;
+}
+function buildQuiz(i){
+  const q=modules[i].q;
+  let html=`<div class="quiz"><h3>Quiz Check</h3><p>${q.q}</p>`;
+  q.opts.forEach((o,idx)=>{const v=String.fromCharCode(97+idx);
+    html+=`<label><input type="radio" name="m${i}" value="${v}"> ${o}</label><br>`;});
+  html+=`<button onclick="grade(${i})">Submit Quiz</button><p class='result' id='res${i}'></p></div>`;
+  return html;
+}
+function grade(i){
+  const name=`m${i}`;const c=document.querySelector(`input[name='${name}']:checked`);
+  const r=document.getElementById(`res${i}`);if(!c){r.textContent="Select an answer.";r.style.color="red";return;}
+  const correct=Object.keys(modules[i].q.a)[0];
+  if(c.value===correct){r.textContent="✅ Correct!";r.style.color="#00b894";update();}
+  else{r.textContent="❌ Try again.";r.style.color="red";}
+}
+function update(){if(score<total){score++;progress.style.width=(score/total*100)+"%";
+if(score===total)showCertificate();}}
+function showCertificate(){content.innerHTML=certificateView();}
+function certificateView(){
+return `<div class='certificate'><h2>🎓 Certificate of Completion</h2>
+<p>This certifies that you have successfully finished the <b>Mastering AI & Prompt Engineering</b> course.</p>
+<p>Completion Date: ${new Date().toLocaleDateString()}</p></div>`;}
+</script>
+</body>
+</html>
